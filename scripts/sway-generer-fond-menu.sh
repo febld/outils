@@ -90,12 +90,16 @@ awk '
       sub("fullscreen", "basculer la fenêtre en mode plein écran", droite)
       sub("move scratchpad", "aller dans le scratchpad (cache des fenêtres flottantes)", droite)
       sub("scratchpad show", "afficher le scratchpad (cache des fenêtres flottantes)", droite)
-      sub("move", "déplacement vers la fenêtre", droite)
+      sub("move", "déplacement de la fenêtre vers :", droite)
       sub("layout toggle all", "basculer le layout de toutes les fenêtres", droite)
-      sub("focus mode_toggle", "focus sur la dernière fenêtre flottante/tuilée", droite)
-      sub("focus", "focus sur la fenêtre", droite)
+      sub("focus mode_toggle", "sélection de la dernière fenêtre flottante/tuilée", droite)
+      sub("focus", "sélection de la fenêtre", droite)
       sub("splith", "division horizontale", droite)
       sub("splitv", "division verticale", droite)
+      sub("resize shrink width",  "réduction de la largeur de    : ", droite)
+      sub("resize grow width",    "augmentation de la largeur de : ", droite)
+      sub("resize shrink height", "réduction de la hauteur de    : ", droite)
+      sub("resize grow height",   "augmentation de la hauteur de : ", droite)
 
       # calcul des tailles max à gauche et droite pour affichage final
       n++
@@ -106,7 +110,12 @@ awk '
     }
     END {
       # affichage final
-      printf "RACCOURCIS SWAY\n\n"
+      if ( "$DispositionClavier" in variables ) {
+        printf "RACCOURCIS SWAY (pour disposition clavier : %s)\n\n", variables["\$DispositionClavier"]
+      }
+      else {
+        printf "RACCOURCIS SWAY\n\n"
+      }
       lignes = int( (n+1) / 2 )
       for ( i = 1; i <= lignes; i++ ) {
         j = i + lignes
