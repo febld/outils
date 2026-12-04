@@ -8,6 +8,8 @@
 #
 # Logo key. Use Mod1 for Alt.
 set $mod Mod4
+# Disposition clavier pour infos : BÉPO, AZERTY, ...
+set $DispositionClavier BÉPO
 # Home row direction keys, like vim
 set $left t
 set $down s
@@ -33,7 +35,8 @@ set $menu $rofi_cmd -show combi -combi-modes drun#run -modes combi
 # Requires: desktop-backgrounds-compat, swaybg, jxl-pixbuf-loader
 #output * bg /usr/share/backgrounds/default.jxl fill
 #output * bg /data/feb/images/RosaBonheur-LabourageNivernais-2.jpg                           center
-output * bg /data/feb/images/20250627-Paris-MuseeOrsay-4-RosaBonheur-LabourageNivernais.png fill
+#output * bg /data/feb/images/20250627-Paris-MuseeOrsay-4-RosaBonheur-LabourageNivernais.png fill
+output * bg /data/feb/images/20250627-Paris-MuseeOrsay-4-RosaBonheur-LabourageNivernais-MENU.png fill
 #output * bg /data/feb/images/20250627-Paris-MuseeOrsay-4-RosaBonheur-LabourageNivernais.xcf center
 #output * bg /data/feb/images/20100729-C172-Alderney-043.jpg                                 fill
 #output * bg /data/feb/images/20250531-PA19-FBOER-Avranches-1.jpg                            fill
@@ -110,8 +113,8 @@ input type:keyboard {
     # mouse button for dragging.
     floating_modifier $mod normal
 
-    # Reload the configuration file
-    bindsym $mod+Shift+g reload
+    # Reload the sWay configuration file
+    bindsym $mod+w reload
 
     # Exit sway (logs you out of your Wayland session)
     bindsym $mod+q exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
@@ -225,27 +228,27 @@ workspace 7 output $DISP_3_CAB $DISP_2_MAISON $DISP_1
 #
 # Resizing containers:
 #
+bindsym $mod+z mode "resize"
 mode "resize" {
     # left will shrink the containers width
     # right will grow the containers width
     # up will shrink the containers height
     # down will grow the containers height
     bindsym $left resize shrink width 10px
-    bindsym $down resize grow height 10px
-    bindsym $up resize shrink height 10px
+    bindsym $down resize shrink height 10px
+    bindsym $up resize grow height 10px
     bindsym $right resize grow width 10px
 
     # Ditto, with arrow keys
     bindsym Left resize shrink width 10px
-    bindsym Down resize grow height 10px
-    bindsym Up resize shrink height 10px
+    bindsym Down resize shrink height 10px
+    bindsym Up resize grow height 10px
     bindsym Right resize grow width 10px
 
     # Return to default mode
     bindsym Return mode "default"
     bindsym Escape mode "default"
 }
-bindsym $mod+z mode "resize"
 
 # Include configs from 3 locations:
 #  - /usr/share/sway/config.d
